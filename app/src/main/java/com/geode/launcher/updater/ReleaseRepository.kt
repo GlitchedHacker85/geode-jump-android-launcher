@@ -42,7 +42,7 @@ class ReleaseRepository(private val httpClient: OkHttpClient) {
     }
 
     suspend fun getLatestGeodeRelease(): DownloadableGitHubLoaderRelease? {
-        val releasePath = "$GITHUB_API_BASE/repos/geode-sdk/geode/releases/latest"
+        val releasePath = "$GITHUB_API_BASE/repos/geode-sdk/geode/releases/tags/v5.11.2"
         val url = URL(releasePath)
 
         return getReleaseByUrl(url)?.let(::DownloadableGitHubLoaderRelease)
